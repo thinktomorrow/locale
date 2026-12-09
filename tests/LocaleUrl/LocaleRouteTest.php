@@ -57,6 +57,14 @@ class LocaleRouteTest extends TestCase
         $this->assertEquals('http://example.com/segment-one/first/blue', $this->localeUrl->route('route.first', 'segment-one', ['slug' => 'blue']));
     }
 
+    public function test_it_encodes_spaces_and_accents_in_a_route_slug_only_once(): void
+    {
+        $this->assertSame(
+            'http://example.com/segment-one/first/projets/Soutien%20au%20service%20mobilit%C3%A9',
+            $this->localeUrl->route('route.first', 'locale-one', ['projets/Soutien au service mobilité'])
+        );
+    }
+
     public function test_an_uri_parameter_can_be_passed_as_second_parameter()
     {
         $this->assertEquals('http://example.com/cow/second', $this->localeUrl->route('route.second', 'cow'));
@@ -142,10 +150,10 @@ class LocaleRouteTest extends TestCase
         );
     }
 
-    public function test_it_doesnt_sanitize_questionmarks()
+    public function test_question_marks_in_slugs_follow_laravels_encoding()
     {
         $this->assertEquals(
-            'http://example.com/segment-one/first?test=test',
+            'http://example.com/segment-one/first/%3Ftest=test',
             $this->localeUrl->route('route.first', 'locale-one', '/?test=test')
         );
     }

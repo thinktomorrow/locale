@@ -32,10 +32,10 @@ class RouteParser
 
         $url = $this->translator->get($translationKey, [], $this->locale);
 
-        // If route translation does not exist, laravel returns us back the langkey.
+        // Laravel encodes its own route parameters; translated patterns bypass its route generator.
         $url = ($url == $translationKey)
             ? $this->resolveRoute($this->routename, $this->parameters)
-            : UriParameters::replace($url, $this->parameters);
+            : UriParameters::replace($url, SanitizeParameters::rawurlencode($this->parameters));
 
         $secure = $this->secure ?? Url::fromString($url)->isSecure();
 
@@ -53,7 +53,7 @@ class RouteParser
         $this->reset();
 
         $this->routename = $routename;
-        $this->parameters = SanitizeParameters::rawurlencode($parameters);
+        $this->parameters = $parameters;
         $this->secure = $secure;
 
         return $this;

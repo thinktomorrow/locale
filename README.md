@@ -6,7 +6,7 @@
 [![Total Downloads][ico-downloads]][link-downloads]
 
 ## Requirements
-The package requires a php version of `8.2` or more. Laravel version `5.6.*` and upwards is supported.
+Locale 6 requires PHP 8.4 or newer and Laravel `^12.76`.
 
 ## Installation
 

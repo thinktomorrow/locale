@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 6.0.0
+
+- Changed: Locale now requires Laravel `^12.76`.
+- Changed: Locale now requires PHP 8.4 or newer.
+- Changed: Pass query parameters separately from the slug when generating a named Laravel route. A `?` inside the slug is encoded as `%3F`.
+- Fixed: Route parameters with spaces or accents are no longer double-encoded when generating localized URLs.
+
 ## 4.0.0 - 2024-06-06
 This release contains some breaking changes. Please go through the following changes first before upgrading:
 - A minimum of php8.2 is now required.
