@@ -11,19 +11,17 @@ use Thinktomorrow\Locale\Values\Locale;
 
 class LocaleRouteTest extends TestCase
 {
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
         $this->detectLocaleAfterVisiting('http://example.com');
 
         // Route with optional param
-        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {
-        }]);
+        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {}]);
 
         // Route with required param
-        Route::get('{slug}/second', ['as' => 'route.second', 'uses' => function () {
-        }]);
+        Route::get('{slug}/second', ['as' => 'route.second', 'uses' => function () {}]);
     }
 
     public function test_it_halts_execution_if_required_route_parameter_is_missing()
@@ -119,8 +117,7 @@ class LocaleRouteTest extends TestCase
     public function test_if_secure_config_is_true_all_routes_are_created_as_secure()
     {
         $this->detectLocaleAfterVisiting('http://example.com', ['secure' => true]);
-        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {
-        }]);
+        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {}]);
 
         $this->assertEquals('https://example.com/segment-one/first', $this->localeUrl->route('route.first', 'locale-one'));
     }
@@ -128,8 +125,7 @@ class LocaleRouteTest extends TestCase
     public function test_if_secure_config_is_false_all_routes_are_created_as_given()
     {
         $this->detectLocaleAfterVisiting('http://example.com', ['secure' => false]);
-        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {
-        }]);
+        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {}]);
 
         $this->assertEquals('http://example.com/first', $this->localeUrl->route('route.first'));
     }

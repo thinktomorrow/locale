@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Thinktomorrow\Locale\Values;
@@ -34,11 +35,11 @@ class ApplicationLocale
         $convert_locales = $this->config->get('convert_locales');
         $conversions = $this->config->get('convert_locales_to', []);
 
-        if ('auto' === $convert_locales) {
+        if ($convert_locales === 'auto') {
             $locale = isset($conversions[$locale->get()])
                 ? Locale::from($conversions[$locale->get()])
                 : $locale->withoutRegion();
-        } elseif (true === $convert_locales && isset($conversions[$locale->get()])) {
+        } elseif ($convert_locales === true && isset($conversions[$locale->get()])) {
             $locale = Locale::from($conversions[$locale->get()]);
         }
 

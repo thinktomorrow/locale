@@ -19,9 +19,10 @@
         "thinktomorrow/url": "^4.0"
     },
     "require-dev": {
-        "phpunit/phpunit" : "^13.5",
+        "phpunit/phpunit" : "^12.5",
         "mockery/mockery" : "^1.6.6",
-        "orchestra/testbench": "^10.9",
+        "orchestra/testbench": "^10.3",
+        "laravel/pint": "^1.32",
         "phpstan/phpstan": "^2.1"
     },
     "autoload": {

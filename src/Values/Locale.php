@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Thinktomorrow\Locale\Values;
@@ -15,7 +16,7 @@ final class Locale
 
     public static function from(string $value): self
     {
-        return new static($value);
+        return new self($value);
     }
 
     public function withoutRegion(): self
@@ -26,7 +27,7 @@ final class Locale
             $value = str_replace(['-'.$region, '_'.$region], '', $value);
         }
 
-        return new static($value);
+        return new self($value);
     }
 
     public function region(): ?string

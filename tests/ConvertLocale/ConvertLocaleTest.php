@@ -15,10 +15,10 @@ class ConvertLocaleTest extends TestCase
             'locales' => [
                 'convert.example.com' => [
                     'segment-ten' => 'locale-ten',
-                    '/'           => 'locale-eleven',
+                    '/' => 'locale-eleven',
                 ],
             ],
-            'convert_locales'    => true,
+            'convert_locales' => true,
             'convert_locales_to' => [
                 'locale-ten' => 'converted-ten',
             ],
@@ -36,18 +36,17 @@ class ConvertLocaleTest extends TestCase
             'locales' => [
                 'convert.example.com' => [
                     'segment-ten' => 'locale-ten',
-                    '/'           => 'locale-eleven',
+                    '/' => 'locale-eleven',
                 ],
             ],
-            'convert_locales'    => true,
+            'convert_locales' => true,
             'convert_locales_to' => [
                 'locale-ten' => 'locale-twenty',
             ],
-//            'secure' => false,
+            //            'secure' => false,
         ]);
 
-        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {
-        }]);
+        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {}]);
 
         $this->assertEquals('locale-ten', app(Detect::class)->getLocale()->get());
         $this->assertEquals('locale-twenty', app()->getLocale());
@@ -83,7 +82,7 @@ class ConvertLocaleTest extends TestCase
                     '/' => 'locale-ten',
                 ],
             ],
-            'convert_locales'    => 'auto',
+            'convert_locales' => 'auto',
             'convert_locales_to' => [
                 'locale-ten' => 'converted-ten',
             ],

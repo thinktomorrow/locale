@@ -10,9 +10,7 @@ class UriParameters
     /**
      * Replace route parameters.
      *
-     * @param $uri
-     * @param array $parameters
-     *
+     * @param  array  $parameters
      * @return mixed|string
      */
     public static function replace($uri, $parameters = [])
@@ -30,10 +28,7 @@ class UriParameters
      *
      * @note: taken from the Illuminate\Routing\UrlGenerator code
      *
-     * @param string $path
-     * @param array  $parameters
-     *
-     * @return string
+     * @param  string  $path
      */
     private static function replaceRouteParameters($path, array $parameters): string
     {
@@ -53,10 +48,8 @@ class UriParameters
      *
      * @note: taken from the Illuminate\Routing\UrlGenerator code
      *
-     * @param string $path
-     * @param array  $parameters
-     *
-     * @return string
+     * @param  string  $path
+     * @param  array  $parameters
      */
     private static function replaceNamedParameters($path, &$parameters): string
     {

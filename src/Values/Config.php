@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Thinktomorrow\Locale\Values;
@@ -71,11 +72,6 @@ class Config implements ArrayAccess
         return $canonicals;
     }
 
-    /**
-     * @param array $locales
-     *
-     * @return array
-     */
     private function removeSlashes(array $locales): array
     {
         foreach ($locales as $group => $segments) {
@@ -95,10 +91,6 @@ class Config implements ArrayAccess
 
     /**
      * e.g. example.com/ will be sanitized to example.com.
-     *
-     * @param array $locales
-     *
-     * @return array
      */
     private function removeTrailingDomainSlashes(array $locales): array
     {
@@ -110,11 +102,6 @@ class Config implements ArrayAccess
         return $locales;
     }
 
-    /**
-     * @param array $locales
-     *
-     * @return array
-     */
     private function convertSingleEntryToDefault(array $locales): array
     {
         foreach ($locales as $group => $segments) {
@@ -127,9 +114,6 @@ class Config implements ArrayAccess
         return $locales;
     }
 
-    /**
-     * @param array $config
-     */
     private function validate(array $config)
     {
         if (! isset($config['locales'])) {
@@ -161,8 +145,6 @@ class Config implements ArrayAccess
 
     /**
      * Each custom canonical entry should point to an existing locale.
-     *
-     * @param array $config
      */
     private function validateEachCanonicalLocaleExists(array $config)
     {
@@ -180,7 +162,7 @@ class Config implements ArrayAccess
 
         foreach ($existing_locales as $existing_locale) {
             if (is_array($existing_locale)) {
-                if (true === $this->existsAsLocale($existing_locale, $locale)) {
+                if ($this->existsAsLocale($existing_locale, $locale) === true) {
                     $flag = true;
 
                     break;

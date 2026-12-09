@@ -11,12 +11,15 @@ use Thinktomorrow\Locale\Values\Locale;
 class LocaleUrl
 {
     private Scope $scope;
+
     private ScopeRepository $scopeCollection;
 
     private UrlParser $urlparser;
+
     private RouteParser $routeparser;
 
     private ?string $routeKey;
+
     private bool $forceSecure;
 
     public function __construct(Detect $detect, UrlParser $urlparser, RouteParser $routeparser, Config $config)
@@ -93,7 +96,7 @@ class LocaleUrl
         return $this->route($name, $locale, $parameters, true);
     }
 
-    private function getCanonicalScope(null|string $locale = null): ?Scope
+    private function getCanonicalScope(?string $locale = null): ?Scope
     {
         if ($canonicalScope = $this->scopeCollection->findCanonical($locale ?? $this->scope->activeLocale())) {
             return $canonicalScope;

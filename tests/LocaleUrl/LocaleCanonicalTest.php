@@ -9,13 +9,12 @@ use Thinktomorrow\Locale\Values\Locale;
 
 class LocaleCanonicalTest extends TestCase
 {
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
         $this->detectLocaleAfterVisiting('https://example.com', ['secure' => true]);
-        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {
-        }]);
+        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {}]);
     }
 
     protected function detectLocaleAfterVisiting($url, array $overrides = []): string
@@ -23,16 +22,16 @@ class LocaleCanonicalTest extends TestCase
         return parent::detectLocaleAfterVisiting($url, array_merge([
             'locales' => [
                 '*.custom-domain.com' => 'locale-thirteen',
-                'one-domain.com'      => 'locale-one',
-                'custom-domain.com'   => 'locale-ten',
-                'eleventh-domain.com'     => [
+                'one-domain.com' => 'locale-one',
+                'custom-domain.com' => 'locale-ten',
+                'eleventh-domain.com' => [
                     'segment-eleven' => 'locale-eleven',
                     'segment-twelve' => 'locale-twelve',
                 ],
             ],
             'canonicals' => [
-                'locale-one'    => 'overridden-domain.com',
-                'locale-ten'    => 'https://custom-domain.com',
+                'locale-one' => 'overridden-domain.com',
+                'locale-ten' => 'https://custom-domain.com',
                 'locale-eleven' => 'http://www.eleventh-domain.com',
             ],
         ], $overrides));
@@ -66,8 +65,7 @@ class LocaleCanonicalTest extends TestCase
     public function test_parsing_canonical_route_removes_locale_segment_coming_from_current_scope()
     {
         $this->detectLocaleAfterVisiting('https://example.com/segment-one');
-        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {
-        }]);
+        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {}]);
 
         $this->assertEquals('https://custom-domain.com/first', $this->localeUrl->canonicalRoute('route.first', 'locale-ten'));
     }
@@ -83,8 +81,7 @@ class LocaleCanonicalTest extends TestCase
     public function test_if_secure_config_is_true_only_canonicals_with_scheme_can_be_explicitly_different()
     {
         $this->detectLocaleAfterVisiting('https://example.com', ['secure' => true]);
-        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {
-        }]);
+        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {}]);
 
         // Canonical has explicit http scheme so it is honoured
         $this->assertEquals('https://custom-domain.com/first', $this->localeUrl->canonicalRoute('route.first', 'locale-ten'));

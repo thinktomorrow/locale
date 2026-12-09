@@ -1,13 +1,13 @@
 <?php
 
+use Thinktomorrow\Locale\Detect;
 use Thinktomorrow\Locale\LocaleUrl;
 
 if (! function_exists('localeurl')) {
     /**
-     * @param $url
-     * @param null  $locale
-     * @param array $extra
-     * @param null  $secure
+     * @param  null  $locale
+     * @param  array  $extra
+     * @param  null  $secure
      */
     function localeurl($url, $locale = null, $extra = [], $secure = null): string
     {
@@ -17,10 +17,9 @@ if (! function_exists('localeurl')) {
 
 if (! function_exists('localeroute')) {
     /**
-     * @param $name
-     * @param null  $locale
-     * @param array $parameters
-     * @param bool  $asCanonical
+     * @param  null  $locale
+     * @param  array  $parameters
+     * @param  bool  $asCanonical
      */
     function localeroute($name, $locale = null, $parameters = [], $asCanonical = true): string
     {
@@ -34,10 +33,10 @@ if (! function_exists('localeroute')) {
 if (! function_exists('localeRoutePrefix')) {
     function localeRoutePrefix()
     {
-        return app(\Thinktomorrow\Locale\Detect::class)
-                    ->detectLocale()
-                    ->getScope()
-                    ->activeSegment();
+        return app(Detect::class)
+            ->detectLocale()
+            ->getScope()
+            ->activeSegment();
     }
 }
 
@@ -47,6 +46,6 @@ if (! function_exists('localeRoutePrefix')) {
 if (! function_exists('localeConfig')) {
     function localeConfig()
     {
-        return app(\Thinktomorrow\Locale\Detect::class)->getConfig();
+        return app(Detect::class)->getConfig();
     }
 }

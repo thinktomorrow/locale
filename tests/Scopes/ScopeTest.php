@@ -11,7 +11,7 @@ use Thinktomorrow\Url\Root;
 
 class ScopeTest extends TestCase
 {
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -51,7 +51,7 @@ class ScopeTest extends TestCase
         $this->assertEquals([
             'segment-four' => 'locale-four',
             'segment-five' => 'locale-five',
-            '/'            => 'locale-zero',
+            '/' => 'locale-zero',
         ], ScopeFacade::locales());
     }
 

@@ -11,9 +11,13 @@ class UrlParser
     private UrlGenerator $generator;
 
     private Url $url;
+
     private ?string $localeSegment = null;
+
     private array $available_locales = [];
+
     private ?bool $secure = null;
+
     private array $parameters = [];
 
     public function __construct(UrlGenerator $generator)
@@ -88,9 +92,7 @@ class UrlParser
     /**
      * Resolve the route via the Illuminate UrlGenerator.
      *
-     * @param $routekey
-     * @param array $parameters
-     *
+     * @param  array  $parameters
      * @return string
      */
     public function resolveRoute($routekey, $parameters = [])

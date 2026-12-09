@@ -13,7 +13,7 @@ class TestCase extends OrchestraTestCase
 
     protected $localeUrl;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         error_reporting(E_DEPRECATED);
 

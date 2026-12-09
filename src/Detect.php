@@ -14,10 +14,12 @@ use Thinktomorrow\Locale\Values\Locale;
 final class Detect
 {
     private Request $request;
+
     private Config $config;
 
     /** Current scope of locales */
     private ?Scope $scope = null;
+
     private ?Locale $locale = null;
 
     public function __construct(Request $request, Config $config)

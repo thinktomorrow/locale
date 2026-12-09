@@ -13,6 +13,7 @@ class Scope
      * The key is the segment and the value is the locale.
      */
     private array $locales;
+
     private static ?Locale $activeLocale = null;
 
     /**
@@ -52,10 +53,6 @@ class Scope
 
     /**
      * Get the locale by segment identifier.
-     *
-     * @param $segment
-     *
-     * @return null|Locale
      */
     public function findLocale($segment): ?Locale
     {
@@ -84,10 +81,6 @@ class Scope
 
     /**
      * Get the url segment which corresponds with the passed locale.
-     *
-     * @param string|null $locale
-     *
-     * @return null|string
      */
     public function segment(?string $locale = null): ?string
     {

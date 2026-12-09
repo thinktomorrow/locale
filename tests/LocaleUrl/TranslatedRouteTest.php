@@ -7,7 +7,7 @@ use Thinktomorrow\Locale\Tests\TestCase;
 
 class TranslatedRouteTest extends TestCase
 {
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -16,8 +16,7 @@ class TranslatedRouteTest extends TestCase
 
     public function test_it_can_translate_routename_with_param()
     {
-        Route::get(trans('routes.trans.first'), ['as' => 'trans.first', 'uses' => function () {
-        }]);
+        Route::get(trans('routes.trans.first'), ['as' => 'trans.first', 'uses' => function () {}]);
 
         $this->assertEquals('http://example.com/segment-two/second/crazy', $this->localeUrl->route('trans.first', 'locale-two', 'crazy'));
         $this->assertEquals('http://example.com/segment-one/first/crazy', $this->localeUrl->route('trans.first', 'locale-one', 'crazy'));
@@ -25,8 +24,7 @@ class TranslatedRouteTest extends TestCase
 
     public function test_it_can_translate_routename_with_optional_param()
     {
-        Route::get(trans('routes.trans.optional'), ['as' => 'trans.optional', 'uses' => function () {
-        }]);
+        Route::get(trans('routes.trans.optional'), ['as' => 'trans.optional', 'uses' => function () {}]);
 
         $this->assertEquals('http://example.com/segment-two/second', $this->localeUrl->route('trans.optional', 'locale-two'));
     }
@@ -34,8 +32,7 @@ class TranslatedRouteTest extends TestCase
     public function test_it_can_translate_routename_with_multiple_param()
     {
         // foo/{slug}/{subcat?}/{tag}/end
-        Route::get(trans('routes.trans.multiple'), ['as' => 'trans.multiple', 'uses' => function () {
-        }]);
+        Route::get(trans('routes.trans.multiple'), ['as' => 'trans.multiple', 'uses' => function () {}]);
 
         $this->assertEquals('http://example.com/segment-two/second/{slug}/{tag}/end', $this->localeUrl->route('trans.multiple', 'locale-two'));
         $this->assertEquals('http://example.com/segment-two/second/this/great/story/end', $this->localeUrl->route('trans.multiple', 'locale-two', ['this', 'great', 'story']));

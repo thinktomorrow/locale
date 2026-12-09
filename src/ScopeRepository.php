@@ -56,7 +56,7 @@ final class ScopeRepository
              * wildcard of characters when matching the scope keys.
              * The default '*' scope will match anything
              */
-            if (false !== strpos($pattern, '*')) {
+            if (strpos($pattern, '*') !== false) {
                 $pattern = str_replace('\*', '(.+)', $pattern);
             }
 

@@ -10,9 +10,6 @@ class LocaleSegmentParameter
     /**
      * Isolate locale value from parameters.
      *
-     * @param Scope  $scope
-     * @param string $routeKey
-     * @param array  $parameters
      *
      * @return null|string
      */
@@ -42,10 +39,6 @@ class LocaleSegmentParameter
     }
 
     /**
-     * @param Scope  $scope
-     * @param string $routeKey
-     * @param $locale
-     *
      * @return array|null|Locale
      */
     public static function normalizeLocaleAsParameter(Scope $scope, string $routeKey, $locale)

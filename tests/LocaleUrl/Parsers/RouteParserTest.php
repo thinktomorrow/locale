@@ -11,17 +11,15 @@ class RouteParserTest extends TestCase
 {
     private $routeParser;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
         $this->detectLocaleAfterVisiting('http://example.com', ['canonicals' => [
             'locale-one' => 'http://forced.com',
         ]]);
-        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {
-        }]);
-        Route::get(trans('routes.trans.first'), ['as' => 'trans.first', 'uses' => function () {
-        }]);
+        Route::get('first/{slug?}', ['as' => 'route.first', 'uses' => function () {}]);
+        Route::get(trans('routes.trans.first'), ['as' => 'trans.first', 'uses' => function () {}]);
 
         $this->routeParser = app()->make(RouteParser::class);
     }
@@ -59,8 +57,7 @@ class RouteParserTest extends TestCase
         Route::group(['prefix' => 'admin'], function () {
             Route::get('dashboard', [
                 'as' => 'admin.dashboard',
-                'uses' => function () {
-                },
+                'uses' => function () {},
             ]);
         });
 

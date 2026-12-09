@@ -10,14 +10,21 @@ use Thinktomorrow\Url\Url;
 class RouteParser
 {
     private Translator $translator;
+
     private UrlParser $urlParser;
 
     private ?string $routename = null;
+
     private ?string $locale = null;
+
     private ?string $localeSegment = null;
+
     private array $available_locales = [];
+
     private ?bool $secure = null;
+
     private array $parameters = [];
+
     private ?Root $customRoot = null;
 
     public function __construct(UrlParser $urlParser, Translator $translator)

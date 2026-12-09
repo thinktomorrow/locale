@@ -26,7 +26,7 @@ class ScopeRepositoryTest extends TestCase
         );
     }
 
-    #[dataProvider('invalidLocalesDataProvider')]
+    #[DataProvider('invalidLocalesDataProvider')]
     public function test_it_halts_invalid_locales_structure($locales)
     {
         $this->expectException(InvalidConfig::class);
@@ -44,16 +44,16 @@ class ScopeRepositoryTest extends TestCase
         ];
     }
 
-    #[dataProvider('provideRootScopes')]
+    #[DataProvider('provideRootScopes')]
     public function test_it_matches_the_proper_domain_and_locales($root, $locales)
     {
         $this->assertEquals(new Scope($locales), ScopeRepository::fromArray([
             'locales' => [
-                'segment-ten.example.com'      => 'locale-ten',
+                'segment-ten.example.com' => 'locale-ten',
                 'segment-ten.example.com:8000' => 'locale-eleven',
-                'example.com'                  => 'locale-twelve',
-                'segment-thirteen.*'           => 'locale-thirteen',
-                '*'                            => 'locale-zero',
+                'example.com' => 'locale-twelve',
+                'segment-thirteen.*' => 'locale-thirteen',
+                '*' => 'locale-zero',
             ],
         ])->findByRoot($root));
     }
@@ -81,7 +81,7 @@ class ScopeRepositoryTest extends TestCase
         $this->assertEquals(new Scope(['/' => 'locale-one']), ScopeRepository::fromConfig(Config::from([
             'locales' => [
                 'example.com/' => 'locale-one',
-                '*'            => 'locale-zero',
+                '*' => 'locale-zero',
             ],
         ]))->findByRoot('http://www.example.com'));
     }
@@ -91,7 +91,7 @@ class ScopeRepositoryTest extends TestCase
         $this->assertEquals(new Scope(['/' => 'locale-zero']), ScopeRepository::fromArray([
             'locales' => [
                 'example.com' => 'locale-twelve',
-                '*'           => 'locale-zero',
+                '*' => 'locale-zero',
             ],
         ])->findByRoot(''));
     }
@@ -101,7 +101,7 @@ class ScopeRepositoryTest extends TestCase
         $collection = ScopeRepository::fromArray([
             'locales' => [
                 'segment-ten.foobar.com' => 'locale-ten',
-                '*'                      => ['segment-eleven' => 'locale-ten', '/' => 'locale-zero'],
+                '*' => ['segment-eleven' => 'locale-ten', '/' => 'locale-zero'],
             ],
         ]);
 
